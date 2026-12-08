@@ -18,7 +18,16 @@ local servers = {
 		},
 	},
 	-- XML LSP; covers JavaFX .fxml via the fxml -> xml filetype mapping.
-	lemminx = {},
+	-- Narrowed from lspconfig's default (xml, xsd, xsl, xslt, svg): format_on_save
+	-- uses lsp_fallback, so lemminx reformats every attached filetype on save, and
+	-- SVG assets in other repos shouldn't be reflowed. Plain xml (pom.xml, .plist)
+	-- is still formatted on save.
+	-- Possible future swap: restore the default filetypes and instead skip
+	-- xml-family filetypes in conform's format_on_save (keeping diagnostics and
+	-- manual <leader>mp), if on-save XML formatting itself becomes a nuisance.
+	lemminx = {
+		filetypes = { "xml" },
+	},
 	tailwindcss = {},
 	svelte = {
 		on_attach = function(client, bufnr)

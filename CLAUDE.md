@@ -125,7 +125,8 @@ Each server is set up explicitly — no mason dynamic handlers at runtime.
 ### JavaFX
 
 - **Java:** jdtls resolves JavaFX from the project's `org.openjfx` Maven/Gradle dependencies; no extra bundles or runtimes config. Root detection runs two passes: `.git`/`mvnw`/`gradlew` first, then bare `pom.xml`/`build.gradle(.kts)`/`settings.gradle(.kts)` so a fresh archetype without git or a wrapper still starts jdtls. A plain `javac --module-path` project (no build file) gets no JavaFX classpath.
-- **FXML:** `core/options.lua` maps `.fxml` to `xml`, giving it the `xml` treesitter parser and the `lemminx` LSP. No conform entry for xml, so format-on-save formats FXML through lemminx (`lsp_fallback`), which will reflow Scene Builder output.
+- **FXML:** `core/options.lua` maps `.fxml` to `xml`, giving it the `xml` treesitter parser and the `lemminx` LSP. No conform entry for xml, so format-on-save formats FXML through lemminx (`lsp_fallback`), which will reflow Scene Builder output. That applies to every `xml` buffer (`pom.xml`, `.plist`) too.
+- **lemminx scope:** `filetypes = { "xml" }`, narrowed from lspconfig's default (`xml`, `xsd`, `xsl`, `xslt`, `svg`) so saving an SVG asset in another repo doesn't reflow it. Possible future swap: restore the default filetypes and exclude xml-family filetypes from conform's `format_on_save` instead, keeping diagnostics and manual `<leader>mp` formatting.
 - **CSS:** `cssls` has `css.lint.vendorPrefix = "ignore"`, since every `-fx-*` property otherwise warns "Also define the standard property". The setting is global.
 
 ### Python Provider
