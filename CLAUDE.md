@@ -175,7 +175,7 @@ dotfiles `v4.4` (reverts the ineffective `v4.3` tmux fix) and nvim `v3.12`.
 
 The colorscheme is `habamax`, set in `plugins/ui.lua`. `core/highlights.lua` recolors single languages on top of it by setting language-suffixed groups (`@keyword.return.java`, `@lsp.type.property.java`). Neovim checks those before the colorscheme's generic groups, so other languages are untouched. The overrides are re-applied on `ColorScheme`, since `:colorscheme` clears all highlights.
 
-- **Java** uses IntelliJ IDEA's "Dark" (New UI) palette: keywords `#CF8E6D`, strings `#6AAB73`, numbers `#2AACB8`, method declarations `#56A8F5`, fields `#C77DBB` (static ones italic), annotations `#B3AE60`, everything else `#BCBEC4`.
+- **Java (currently disabled):** the `java` entry in `by_lang` is commented out, so Java follows the colorscheme. Uncommenting it applies IntelliJ IDEA's "Dark" (New UI) palette: keywords `#CF8E6D`, strings `#6AAB73`, numbers `#2AACB8`, method declarations `#56A8F5`, fields `#C77DBB` (static ones italic), annotations `#B3AE60`, everything else `#BCBEC4`.
 - **Treesitter fallback is per subgroup.** `@keyword.return.java` falls back to `@keyword.return`, not `@keyword.java`, so every capture the language's `highlights.scm` uses needs its own entry.
 - **jdtls semantic tokens win over treesitter** once the server attaches (priority: type 125 < mod 126 < typemod 127). Stacked groups merge attributes, so `@lsp.mod.static.java = { italic = true }` adds italic and keeps the field color. Check what applies under the cursor with `:Inspect`.
 - **Adding a language:** add a palette function and a `by_lang` entry in `core/highlights.lua`.

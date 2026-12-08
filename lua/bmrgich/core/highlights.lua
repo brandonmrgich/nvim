@@ -89,7 +89,9 @@ local function java(p)
 end
 
 local by_lang = {
-	java = java(intellij_dark),
+	-- Off for now (2026-12-07): Java uses the active colorscheme's colors.
+	-- Uncomment to force IntelliJ Dark on Java buffers under any colorscheme.
+	-- java = java(intellij_dark),
 }
 
 local function apply()
