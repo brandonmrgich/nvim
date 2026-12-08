@@ -122,6 +122,12 @@ All LSP-related plugins live in `plugins/lsp.lua`:
 Server configs are defined in the `servers` table at the top of `lsp.lua`.
 Each server is set up explicitly — no mason dynamic handlers at runtime.
 
+### JavaFX
+
+- **Java:** jdtls resolves JavaFX from the project's `org.openjfx` Maven/Gradle dependencies; no extra bundles or runtimes config. Root detection runs two passes: `.git`/`mvnw`/`gradlew` first, then bare `pom.xml`/`build.gradle(.kts)`/`settings.gradle(.kts)` so a fresh archetype without git or a wrapper still starts jdtls. A plain `javac --module-path` project (no build file) gets no JavaFX classpath.
+- **FXML:** `core/options.lua` maps `.fxml` to `xml`, giving it the `xml` treesitter parser and the `lemminx` LSP. No conform entry for xml, so format-on-save formats FXML through lemminx (`lsp_fallback`), which will reflow Scene Builder output.
+- **CSS:** `cssls` has `css.lint.vendorPrefix = "ignore"`, since every `-fx-*` property otherwise warns "Also define the standard property". The setting is global.
+
 ### Python Provider
 
 The Python3 provider points to a local venv:

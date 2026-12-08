@@ -1,3 +1,10 @@
+-- ---
+-- label: core options
+-- role: vanilla editor options, providers, clipboard mode, extra filetype mappings
+-- invariants: no plugin requires; loaded before keymaps/autocmds and lazy.nvim
+-- gotchas: clipboard/termsync branch on $SSH_TTY and $TMUX (see CLAUDE.md)
+-- last-touched: 2026-12-07
+-- ---
 local opt = vim.opt
 
 -------------------------------------------------------------------------------
@@ -26,6 +33,10 @@ vim.g.bigfile_size = 1024 * 1024 * 1.5 -- 1.5 MB
 
 -- Show document symbols from Trouble in lualine
 vim.g.trouble_lualine = true
+
+-- JavaFX FXML is plain XML; nvim has no built-in mapping for .fxml, so
+-- without this it opens with no filetype (no lemminx, no treesitter).
+vim.filetype.add({ extension = { fxml = "xml" } })
 
 -------------------------------------------------------------------------------
 -- General options

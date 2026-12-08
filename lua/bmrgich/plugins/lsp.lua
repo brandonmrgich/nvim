@@ -1,7 +1,24 @@
--- LSP, completion, formatting, and linting
+-- ---
+-- label: lsp plugins
+-- role: LSP servers, completion, formatting (conform), linting (nvim-lint), JDTLS, flutter-tools
+-- invariants: `servers` keys drive mason-lspconfig ensure_installed and vim.lsp.enable;
+--   jdtls and dartls are started by their own plugins, never from `servers`
+-- gotchas: format_on_save uses lsp_fallback, so a filetype with no conform entry is
+--   formatted by its LSP (xml/fxml -> lemminx); jdtls needs Java 21+ to run
+-- last-touched: 2026-12-07
+-- ---
 local servers = {
 	html = {},
-	cssls = {},
+	-- JavaFX CSS: `-fx-background-color` etc. read as vendor-prefixed standard
+	-- properties, so the vendorPrefix rule warns "Also define the standard
+	-- property" on nearly every line. Off globally (web CSS loses it too).
+	cssls = {
+		settings = {
+			css = { lint = { vendorPrefix = "ignore" } },
+		},
+	},
+	-- XML LSP; covers JavaFX .fxml via the fxml -> xml filetype mapping.
+	lemminx = {},
 	tailwindcss = {},
 	svelte = {
 		on_attach = function(client, bufnr)
@@ -515,9 +532,25 @@ return {
 			end
 
 			local function jdtls_setup()
-				local root_dir = require("jdtls.setup").find_root({ ".git", "mvnw", "gradlew" })
-				if root_dir == "" then
-					vim.notify("No .git, mvnw, or gradlew found. JDTLS will not be started.", vim.log.levels.INFO)
+				-- Two passes: repo/wrapper markers first so a multi-module build roots
+				-- at the top, then bare build files for projects with neither (a
+				-- fresh JavaFX archetype). One merged list would root a Maven
+				-- multi-module build at whichever submodule pom.xml is nearest.
+				-- find_root returns nil when nothing matches.
+				local find_root = require("jdtls.setup").find_root
+				local root_dir = find_root({ ".git", "mvnw", "gradlew" })
+					or find_root({
+						"pom.xml",
+						"build.gradle",
+						"build.gradle.kts",
+						"settings.gradle",
+						"settings.gradle.kts",
+					})
+				if not root_dir or root_dir == "" then
+					vim.notify(
+						"No .git, build wrapper, or build file found. JDTLS will not be started.",
+						vim.log.levels.INFO
+					)
 					return
 				end
 

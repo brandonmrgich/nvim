@@ -1,4 +1,9 @@
--- UI: colorscheme, statusline, treesitter, bufferline, visual enhancements
+-- ---
+-- label: ui plugins
+-- role: colorscheme, statusline, treesitter, bufferline, visual enhancements
+-- invariants: treesitter parsers are listed in ensure_installed, one per language
+-- last-touched: 2026-12-07
+-- ---
 return {
 	-- Colorscheme
 	{
@@ -53,6 +58,7 @@ return {
 					"typescript",
 					"vim",
 					"vimdoc",
+					"xml", -- also JavaFX .fxml (mapped to xml in core/options.lua)
 					"yaml",
 				},
 				incremental_selection = {
